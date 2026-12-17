@@ -2,6 +2,8 @@
 
 A Paper add-on that enhances BlueMap's existing player markers with live player statistics without replacing their head icons.
 
+<img width="854" height="854" alt="ezgif com-optimize" src="https://github.com/user-attachments/assets/10213053-3aae-4dbb-a480-7ffd17c7a9a2" />
+
 ## Features
 
 - Direction arrow around the native player head, with camera projection when available and a north-relative fallback.
