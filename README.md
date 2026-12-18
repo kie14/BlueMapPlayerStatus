@@ -2,8 +2,6 @@
 
 A Paper add-on that enhances BlueMap's existing player markers with live player statistics without replacing their head icons.
 
-<img width="854" height="854" alt="ezgif com-optimize" src="https://github.com/user-attachments/assets/10213053-3aae-4dbb-a480-7ffd17c7a9a2" />
-
 ## Features
 
 - Direction arrow around the native player head, with camera projection when available and a north-relative fallback.
@@ -30,7 +28,7 @@ On Windows with Docker Desktop, alternatively run:
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-The resulting artifact is `target/bluemap-player-status-1.0.0.jar`.
+The resulting artifact is `target/bluemap-player-status-1.0.1.jar`.
 
 ## Installation
 
@@ -53,9 +51,11 @@ The add-on installs its web assets automatically on startup. No map re-render is
 ```yaml
 webroot: /data/bluemap/web
 update-ticks: 20
+hide-sneaking: true
+require-atomic-move: false
 ```
 
-The permission `bluemapplayerstatus.share` defaults to true. Deny it for players whose statistics should not be published. Invisible, sneaking, spectator, dead and vanished players are excluded, as are players hidden by the BlueMap API. Verify compatibility with any additional vanish plugin.
+The permission `bluemapplayerstatus.share` defaults to true. Deny it for players whose statistics should not be published. Invisible, spectator, dead and vanished players are excluded; sneaking players are excluded by default, as are players hidden by the BlueMap API. Verify compatibility with any additional vanish plugin.
 
 ## Privacy and caching
 
@@ -63,4 +63,4 @@ The `player-status/players.json` endpoint exposes eligible players' UUIDs, healt
 
 ## Compatibility and release status
 
-Version 1.0.0 packages the native-marker web patch and server-side data publisher. JavaScript syntax is checked; the Maven build and live runtime have not been independently verified for this release. The web integration relies on BlueMap 5.31 internals and may require updates for later releases. Test before production use.
+Version 1.0.1 retains the last valid browser snapshot for up to five seconds, isolates marker failures, and logs non-atomic filesystem fallback once. Set hide-sneaking to false only if you want to publish sneaking players whose BlueMap visibility permits it. Set require-atomic-move to true only on a filesystem supporting atomic replacement; otherwise startup or publishing may fail. The underlying intermittent web-server error is not proven resolved. JavaScript syntax is checked; the Maven build and live runtime have not been independently verified for this release. The web integration relies on BlueMap 5.31 internals and may require updates for later releases. Test before production use.

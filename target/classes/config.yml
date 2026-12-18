@@ -1,0 +1,6 @@
+webroot: /data/bluemap/web
+update-ticks: 20
+# Preserve sneaking privacy unless explicitly disabled.
+hide-sneaking: true
+# Fail rather than use non-atomic replacement on unsupported filesystems.
+require-atomic-move: false

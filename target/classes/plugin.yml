@@ -1,0 +1,9 @@
+name: BlueMapPlayerStatus
+version: 1.0.1
+main: net.jackielam.mapstatus.PlayerStatus
+api-version: '1.21'
+depend: [BlueMap]
+permissions:
+  bluemapplayerstatus.share:
+    description: Publish player status on the map website
+    default: true
